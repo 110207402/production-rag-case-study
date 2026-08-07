@@ -1,0 +1,3 @@
+{"query_id":"q1","ranked_ids":["policy-7","reg-12","reg-4","memo-2"],"relevant_ids":["reg-12"]}
+{"query_id":"q2","ranked_ids":["law-3","policy-9","law-8","guide-1"],"relevant_ids":["law-3","guide-1"]}
+{"query_id":"q3","ranked_ids":["memo-6","policy-2","reg-5","law-11"],"relevant_ids":["law-11"]}
