@@ -18,7 +18,13 @@ The system tracked several levels rather than optimizing a single number:
 
 A routing experiment improved retrieval metrics without improving end-to-end answers. It was not shipped, illustrating why offline retrieval gains are necessary but not always sufficient.
 
-## Ground-truth integrity incident
+## Comparing retrieval methods on 100 questions
+
+We used the same 100 questions, corpus mapping and revised relevance labels to rescore saved rankings. The first 20 passages included at least one relevant source document on 77 questions with dense retrieval alone and 92 with three-route hybrid retrieval. This measures source retrieval. We evaluated the generated answers separately.
+
+An earlier report used pooled relevance labels and recorded 86% document Hit@20, 89% document Hit@50 and 78% strict article Recall@50. The label sets differ. The matched comparison above is the basis for the 15 percentage-point gain.
+
+## Label alignment in a separate 150-query study
 
 Labels were once linked to chunks through positional helper indices. When the sampled-chunk file was regenerated, order changed while the labels did not. The benchmark still ran and produced plausible numbers, making the problem more dangerous than an obvious crash.
 

@@ -6,10 +6,10 @@ An anonymized engineering case study of a legal-domain Retrieval-Augmented Gener
 
 ## At a glance
 
-- **Role:** Primary architect and implementer; designed the end-to-end pipeline and personally completed approximately 90% of the production implementation.
+- **Role:** Led a four-person intern team. Designed the architecture and built the retrieval, answer-generation and evaluation components.
 - **Scope:** 64,067 chunks across five heterogeneous knowledge sources.
 - **Deployment:** Shipped as an agent on an internal AI platform and merged into the platform's shared RAG foundation.
-- **Internal 100-query benchmark:** 86% document Hit@20, 89% document Hit@50, and 78% strict article Recall@50.
+- **Retrieval:** On the same 100 questions and relevance labels, a correct source appeared in the top 20 for 77 questions with dense search alone and 92 with hybrid search.
 - **Answer-model blind A/B:** The shipped model won 56, lost 33, and tied 11 against the prior model (`p = 0.019`, two-sided sign test).
 - **Engineering principle:** Optimize the whole system—evaluation quality, retrieval, latency, cost, and production reliability—not a leaderboard metric in isolation.
 
@@ -42,7 +42,7 @@ The final architecture combined:
 
 - structure-aware chunking for legal articles and policy documents;
 - dense and BM25-style lexical retrieval;
-- HyDE-based query expansion and multiple retrieval routes;
+- HyDE-based query expansion with more weight on the employee's original terms in lexical search;
 - reciprocal-rank fusion with source-aware candidate handling;
 - evidence-grounded answers with direct reference links;
 - a registry/adapter design so domain-specific behavior could be injected into a reusable engine.
@@ -51,23 +51,22 @@ The answer stage deliberately remained a single agent. An early multi-agent desi
 
 ## Evaluation
 
-The compliance team initially supplied 24 realistic questions and ideal answers, but not passage-level ground truth. A broader internal benchmark was therefore built from the same question style and labeled at document/article level. The principal production-facing results were:
+The compliance team supplied 24 questions and expected answers. The internal benchmark expanded these to 100 questions using the same question style. We rescored saved rankings from both retrieval methods against the same revised relevance labels. A document hit means that at least one of the first 20 passages came from a relevant source.
 
 | Evaluation | Result |
 |---|---:|
-| Document Hit@20 | 86% |
-| Document Hit@50 | 89% |
-| Strict article Recall@50 | 78% |
+| Document Hit@20, dense search alone | 77/100 |
+| Document Hit@20, hybrid search | 92/100 |
 | Answer-model blind A/B | 56 wins / 33 losses / 11 ties |
 | Two-sided sign-test p-value | 0.019 |
 
-These are internal benchmark results, not claims of performance on all legal questions. The evaluation methodology and its limitations are described in [docs/evaluation.md](docs/evaluation.md).
+The blind A/B compared answer models in a separate test. The public example uses synthetic data. For details on the relevance labels and the earlier 86% figure, see [the evaluation notes](docs/evaluation.md).
 
 ## Decisions shaped by evidence
 
 ### 1. Removed a paid reranker
 
-A separate 100-query evaluation showed that a paid Cohere reranker reduced Hit@1 from 34 to 26 and MRR from 0.467 to 0.416. It was removed, improving cost and simplifying the pipeline instead of preserving a fashionable component that did not help this workload.
+In a separate 100-query comparison, the paid reranker reduced first-position hits from 34 to 26 and mean reciprocal rank at 30 from 0.467 to 0.416. Across 10,000 paired bootstrap resamples we found no reliable gain, so we left it out of production.
 
 ### 2. Rejected GraphRAG after a full-scale experiment
 
@@ -85,9 +84,7 @@ The incident changed the team's optimization order: validate benchmark lineage a
 
 ## Leadership reflection
 
-Three interns initially contributed to preprocessing, GraphRAG research, chunking, and benchmark construction. When intermediate deliverables did not meet the production bar, I rewrote most components under a tight deadline. That protected delivery, but it also revealed a management weakness: I had allowed review cycles to become too long and then over-absorbed the work.
-
-If leading the project again, I would use a short daily alignment, review high-risk deliverables together at intermediate checkpoints, and distinguish clearly between a learning task and a production-critical dependency. The strongest team contribution—jointly constructing and reviewing the evaluation set—also showed where collaboration created more value than parallel implementation.
+I taught my teammates how the retrieval pipeline worked and divided the research and implementation tasks among us. Teammates prepared documents, helped construct the benchmark and investigated reranking. Comparing candidates on the same questions gave us a way to decide together which components earned their place in production.
 
 ## What this repository includes
 
