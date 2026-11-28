@@ -1,0 +1,8 @@
+{"query_id":"demo-meal-receipt","relevant_ids":["meal-receipt"],"baseline_ids":["meal-receipt","travel-advance","expense-form"],"candidate_ids":["expense-form","meal-receipt","travel-advance"]}
+{"query_id":"demo-bicycle-locker","relevant_ids":["bike-locker"],"baseline_ids":["bike-locker","visitor-parking","bike-repair"],"candidate_ids":["bike-repair","visitor-parking","bike-locker"]}
+{"query_id":"demo-lost-badge","relevant_ids":["replace-badge"],"baseline_ids":["new-badge","replace-badge","visitor-pass","room-access"],"candidate_ids":["new-badge","room-access","visitor-pass","replace-badge"]}
+{"query_id":"demo-book-room","relevant_ids":["room-booking"],"baseline_ids":["guest-list","event-setup","room-booking"],"candidate_ids":["room-booking","event-setup","guest-list"]}
+{"query_id":"demo-cancel-trip","relevant_ids":["cancel-trip","travel-refund"],"baseline_ids":["book-trip","cancel-trip","travel-refund"],"candidate_ids":["travel-refund","book-trip","cancel-trip"]}
+{"query_id":"demo-mail-item","relevant_ids":["mailroom"],"baseline_ids":["shipping","mailroom","reception"],"candidate_ids":["reception","mailroom","shipping"]}
+{"query_id":"demo-quiet-hours","relevant_ids":["quiet-hours"],"baseline_ids":["room-booking","meeting-hours"],"candidate_ids":["meeting-hours","room-booking"]}
+{"query_id":"demo-visitor-pass","relevant_ids":["visitor-pass"],"baseline_ids":["visitor-pass","new-badge"],"candidate_ids":["visitor-pass","new-badge"]}

@@ -4,6 +4,8 @@ An anonymized engineering case study of a legal-domain Retrieval-Augmented Gener
 
 > **Public-sanitized portfolio:** This repository contains an original retrospective and generic evaluation utilities only. It does **not** contain employer source code, documents, prompts, credentials, endpoints, or proprietary data. All examples are synthetic.
 
+**Start here:** [Why we dropped the reranker](#1-removed-a-paid-reranker) · [How we found a broken benchmark](#4-repaired-the-ruler-before-tuning-the-system) · [Run the two worked examples](#run-the-public-example)
+
 ## At a glance
 
 - **Role:** Led a four-person intern team. Designed the architecture and built the retrieval, answer-generation and evaluation components.
@@ -96,6 +98,22 @@ I taught my teammates how the retrieval pipeline worked and divided the research
 It intentionally excludes the original application, corpus, prompts, platform adapters, deployment configuration, and company-specific implementation.
 
 ## Run the public example
+
+Two small experiments let you inspect the evaluation logic using fictional queries. Both run locally with Python’s standard library.
+
+**When a benchmark changes under your feet.** The library search returns the same four rankings in every run. Reordering the catalog makes the apparent first-place hits fall from 3/4 to 1/4. Switching from row numbers to stable source IDs restores the original score. [Read the example](scripts/label_drift.py)
+
+```bash
+python3 scripts/label_drift.py
+```
+
+**When a reranker helps some searches and hurts others.** In the eight-query fixture, the candidate improves the first relevant result twice, pushes it down three times and ties three times at a cutoff of three. The mean change in reciprocal rank is −0.0625. Its 95% paired bootstrap interval spans zero. Edit a candidate ranking in the fixture and run the comparison again to see how much one query changes the result. [Inspect the eight query pairs](examples/paired_rankings.jsonl) · [Read the scoring code](scripts/compare_rankings.py)
+
+```bash
+python3 scripts/compare_rankings.py examples/paired_rankings.jsonl
+```
+
+To run the test suite and the original scoring example:
 
 ```bash
 python3 -m unittest discover -s tests -v
