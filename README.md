@@ -6,6 +6,8 @@ An anonymized engineering case study of a legal-domain Retrieval-Augmented Gener
 
 **Start here:** [Why we dropped the reranker](#1-removed-a-paid-reranker) · [How we found a broken benchmark](#4-repaired-the-ruler-before-tuning-the-system) · [Run the two worked examples](#run-the-public-example)
 
+[More projects by Hao-Hsuan (Danny) Chen](https://github.com/110207402), including speech evaluation, portfolio backtesting and rainfall forecasting.
+
 ## At a glance
 
 - **Role:** Led a four-person intern team. Designed the architecture and built the retrieval, answer-generation and evaluation components.
